@@ -4,8 +4,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.AppPageHeader
 import com.example.ui.components.CircleIconButton
+import com.example.ui.components.softClickable
 import com.example.ui.detail.DetailSampleRepository
 import com.example.ui.favorite.EventCardGrid
 import com.example.ui.favorite.FavoriteEventItem
@@ -75,6 +74,7 @@ fun UserProfileScreen(
   onMessageClick: (UserProfileData) -> Unit = {},
   onToggleFavorite: (String) -> Unit = {},
   onEventClick: (FavoriteEventItem) -> Unit = {},
+  onRequireAuth: (pendingAction: () -> Unit) -> Unit = { it() },
   modifier: Modifier = Modifier,
   bottomBar: @Composable () -> Unit = {},
 ) {
@@ -267,7 +267,7 @@ fun UserProfileScreen(
               )
               UserProfileActionButton(
                 label = stringResource(R.string.user_profile_invite_together),
-                onClick = { showInviteDialog = true },
+                onClick = { onRequireAuth { showInviteDialog = true } },
                 testTag = "user_profile_invite_button",
                 modifier = Modifier.weight(1f),
               )
@@ -429,14 +429,12 @@ private fun UserProfileActionButton(
   Box(
     modifier = modifier
       .height(44.dp)
-      .clip(DiajakTheme.radius.buttonAndFieldShape)
-      .background(DiajakTheme.colors.surfaceSoft)
-      .clickable(
-        interactionSource = remember { MutableInteractionSource() },
-        indication = null,
+      .softClickable(
         role = Role.Button,
         onClick = onClick,
       )
+      .clip(DiajakTheme.radius.buttonAndFieldShape)
+      .background(DiajakTheme.colors.surfaceSoft)
       .testTag(testTag),
     contentAlignment = Alignment.Center,
   ) {
@@ -464,6 +462,10 @@ private fun UserProfileSegmentPill(
   Row(
     modifier = Modifier
       .height(DiajakTheme.sizes.chipHeight)
+      .softClickable(
+        role = Role.Tab,
+        onClick = onClick,
+      )
       .clip(CircleShape)
       .background(
         if (selected) DiajakTheme.colors.darkPrimary else DiajakTheme.colors.background
@@ -476,12 +478,6 @@ private fun UserProfileSegmentPill(
         }
       )
       .semantics { this.selected = selected }
-      .clickable(
-        interactionSource = remember { MutableInteractionSource() },
-        indication = null,
-        role = Role.Tab,
-        onClick = onClick,
-      )
       .padding(horizontal = 16.dp)
       .testTag(testTag),
     verticalAlignment = Alignment.CenterVertically,

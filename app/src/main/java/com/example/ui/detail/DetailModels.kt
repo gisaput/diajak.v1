@@ -144,8 +144,72 @@ object DetailSampleRepository {
       EventArtworkType.BOARDGAME_CAFE -> R.drawable.img_boardgame_cafe_1796338699413
     }
 
+  private val customEventMap = mutableMapOf<String, DetailEventData>()
+
+  fun upsertCustomEvent(
+    event: HomeEventItem,
+    dateTitle: String,
+    timeSubtitle: String,
+    aboutDescription: String,
+    benefits: List<String>,
+    memberCount: Int,
+    maxMembers: Int,
+    creatorName: String,
+    creatorInitial: String,
+  ) {
+    val primaryDrawable = drawableForArtwork(event.artwork)
+    val slides = listOf(
+      primaryDrawable,
+      R.drawable.img_coffee_design_1796337149330,
+      R.drawable.img_photo_walk_1796338711859,
+    )
+    val remainingSlots = (maxMembers - memberCount).coerceAtLeast(0)
+    val otherEvents = HomeSampleData.events.filter { it.id != event.id }.take(6)
+    val recommendations = otherEvents.map { rec ->
+      FavoriteEventItem(
+        id = rec.id,
+        monthLabel = rec.monthLabel,
+        dayNumber = rec.dayNumber,
+        title = rec.title,
+        location = rec.location,
+        priceLabel = rec.fullPriceLabel,
+        priceAmount = rec.priceAmount,
+        photoRes = drawableForArtwork(rec.artwork),
+        isFavorite = false,
+      )
+    }
+
+    customEventMap[event.id] = DetailEventData(
+      event = event,
+      slideDrawables = slides,
+      ratingText = "5,0",
+      reviewCountText = "Baru",
+      dateTitle = dateTitle,
+      timeSubtitle = timeSubtitle,
+      locationAreaSubtitle = event.location,
+      memberCountTitle = "$memberCount anggota",
+      remainingSlotsSubtitle = "Sisa $remainingSlots slot",
+      aboutDescription = aboutDescription.ifBlank {
+        "Ikuti ${event.title} di ${event.location} bersama komunitas Diajak."
+      },
+      benefits = benefits.ifEmpty { defaultBenefits },
+      creatorName = creatorName,
+      creatorInitial = creatorInitial,
+      reviews = defaultReviews,
+      recommendations = recommendations,
+    )
+  }
+
   fun getDetailForEvent(rawEventId: String, favoriteIds: Set<String>): DetailEventData {
     val resolvedId = resolveEventId(rawEventId)
+    val customDetail = customEventMap[resolvedId]
+    if (customDetail != null) {
+      return customDetail.copy(
+        event = customDetail.event.copy(isFavorite = customDetail.event.id in favoriteIds),
+        recommendations = customDetail.recommendations.map { it.copy(isFavorite = it.id in favoriteIds) },
+      )
+    }
+
     val event = HomeSampleData.events.firstOrNull { it.id == resolvedId }
       ?: HomeSampleData.events.first()
 

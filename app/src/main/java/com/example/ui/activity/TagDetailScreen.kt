@@ -2,8 +2,6 @@ package com.example.ui.activity
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -42,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.HangTagCard
+import com.example.ui.components.softClickable
 import com.example.ui.detail.DetailSampleRepository
 import com.example.ui.theme.DiajakTheme
 import com.example.ui.theme.FigtreeFontFamily
@@ -261,14 +260,12 @@ private fun TagDetailBottomBar(
           modifier = Modifier
             .weight(1f)
             .height(DiajakTheme.sizes.primaryButtonHeight)
-            .clip(DiajakTheme.radius.buttonAndFieldShape)
-            .background(DiajakTheme.colors.darkPrimary)
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClick = onOpenGroupClick,
             )
+            .clip(DiajakTheme.radius.buttonAndFieldShape)
+            .background(DiajakTheme.colors.darkPrimary)
             .testTag("tag_detail_open_group_button"),
           contentAlignment = Alignment.Center,
         ) {
@@ -285,14 +282,12 @@ private fun TagDetailBottomBar(
           modifier = Modifier
             .weight(1f)
             .height(DiajakTheme.sizes.primaryButtonHeight)
-            .clip(DiajakTheme.radius.buttonAndFieldShape)
-            .background(accentGradient)
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClick = onViewJejakClick,
             )
+            .clip(DiajakTheme.radius.buttonAndFieldShape)
+            .background(accentGradient)
             .testTag("tag_detail_view_jejak_button"),
           contentAlignment = Alignment.Center,
         ) {

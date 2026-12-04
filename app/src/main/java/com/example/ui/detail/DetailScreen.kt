@@ -65,6 +65,7 @@ import com.example.ui.components.CircleIconButton
 import com.example.ui.components.HeartIcon
 import com.example.ui.components.LocationPinOutlineIcon
 import com.example.ui.components.NavMessageBubbleIcon
+import com.example.ui.components.softClickable
 import com.example.ui.favorite.EventCardGrid
 import com.example.ui.map.BackChevronIcon
 import com.example.ui.theme.DiajakTheme
@@ -82,6 +83,7 @@ fun DetailScreen(
   onJoinClick: () -> Unit = {},
   onCreatorProfileClick: (creatorName: String, creatorInitial: String, eventId: String) -> Unit = { _, _, _ -> },
   onReviewerProfileClick: (DetailReviewItem) -> Unit = {},
+  onChatCreatorClick: ((creatorName: String, creatorInitial: String, eventId: String) -> Unit)? = null,
   modifier: Modifier = Modifier,
 ) {
   val detail = remember(eventId, favoriteIds) {
@@ -277,7 +279,13 @@ fun DetailScreen(
               onProfileClick = {
                 onCreatorProfileClick(detail.creatorName, detail.creatorInitial, detail.event.id)
               },
-              onChatClick = { showCreatorMessageDialog = true },
+              onChatClick = {
+                if (onChatCreatorClick != null) {
+                  onChatCreatorClick(detail.creatorName, detail.creatorInitial, detail.event.id)
+                } else {
+                  showCreatorMessageDialog = true
+                }
+              },
             )
             HorizontalDivider(thickness = 1.dp, color = DiajakTheme.colors.border)
           }
@@ -329,14 +337,12 @@ fun DetailScreen(
               modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
-                .clip(DiajakTheme.radius.buttonAndFieldShape)
-                .background(DiajakTheme.colors.surfaceSoft)
-                .clickable(
-                  interactionSource = remember { MutableInteractionSource() },
-                  indication = null,
+                .softClickable(
                   role = Role.Button,
                   onClick = { showAllReviewsDialog = true },
                 )
+                .clip(DiajakTheme.radius.buttonAndFieldShape)
+                .background(DiajakTheme.colors.surfaceSoft)
                 .testTag("detail_see_all_reviews_button"),
               contentAlignment = Alignment.Center,
             ) {
@@ -533,6 +539,9 @@ private fun DetailHeroSection(
     )
 
     // Non-sticky floating action circles (16dp below status bar, 20dp horizontal)
+    val floatingGlassBg = if (DiajakTheme.colors.isLight) Color(0xEBFFFFFF) else Color(0xEB1C1C1E)
+    val floatingGlassBorder = Color(0x1A000000)
+
     Row(
       modifier = Modifier
         .fillMaxWidth()
@@ -548,7 +557,10 @@ private fun DetailHeroSection(
       CircleIconButton(
         contentDescription = stringResource(R.string.cd_back),
         onClick = onBackClick,
-        backgroundColor = DiajakTheme.colors.background,
+        backgroundColor = floatingGlassBg,
+        borderWidth = 0.75.dp,
+        borderColor = floatingGlassBorder,
+        shadowElevation = 4.dp,
         modifier = Modifier.testTag("detail_back_button"),
       ) {
         BackChevronIcon(
@@ -563,7 +575,10 @@ private fun DetailHeroSection(
             if (isFavorite) R.string.cd_favorite_remove else R.string.cd_favorite_add
           ),
           onClick = onToggleFavorite,
-          backgroundColor = DiajakTheme.colors.background,
+          backgroundColor = floatingGlassBg,
+          borderWidth = 0.75.dp,
+          borderColor = floatingGlassBorder,
+          shadowElevation = 4.dp,
           modifier = Modifier.testTag("detail_favorite_button"),
         ) {
           HeartIcon(
@@ -578,7 +593,10 @@ private fun DetailHeroSection(
         CircleIconButton(
           contentDescription = stringResource(R.string.cd_share),
           onClick = onShareClick,
-          backgroundColor = DiajakTheme.colors.background,
+          backgroundColor = floatingGlassBg,
+          borderWidth = 0.75.dp,
+          borderColor = floatingGlassBorder,
+          shadowElevation = 4.dp,
           modifier = Modifier.testTag("detail_share_button"),
         ) {
           ShareOutOutlineIcon(
@@ -722,16 +740,14 @@ private fun DetailInfoRow(
       Box(
         modifier = Modifier
           .size(DiajakTheme.sizes.circleButtonSize)
-          .clip(CircleShape)
-          .background(DiajakTheme.colors.background)
-          .border(1.dp, DiajakTheme.colors.darkPrimary, CircleShape)
-          .clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
+          .softClickable(
             role = Role.Button,
             onClickLabel = actionDescription,
             onClick = onActionClick,
-          ),
+          )
+          .clip(CircleShape)
+          .background(DiajakTheme.colors.background)
+          .border(1.dp, DiajakTheme.colors.darkPrimary, CircleShape),
         contentAlignment = Alignment.Center,
       ) {
         actionIcon()
@@ -816,16 +832,14 @@ private fun DetailCreatorRow(
     Box(
       modifier = Modifier
         .size(DiajakTheme.sizes.circleButtonSize)
-        .clip(CircleShape)
-        .background(DiajakTheme.colors.background)
-        .border(1.dp, DiajakTheme.colors.darkPrimary, CircleShape)
-        .clickable(
-          interactionSource = remember { MutableInteractionSource() },
-          indication = null,
+        .softClickable(
           role = Role.Button,
           onClickLabel = stringResource(R.string.cd_chat_creator),
           onClick = onChatClick,
-        ),
+        )
+        .clip(CircleShape)
+        .background(DiajakTheme.colors.background)
+        .border(1.dp, DiajakTheme.colors.darkPrimary, CircleShape),
       contentAlignment = Alignment.Center,
     ) {
       NavMessageBubbleIcon(
@@ -977,15 +991,13 @@ private fun DetailBottomActionBar(
         modifier = Modifier
           .height(54.dp)
           .widthIn(min = 160.dp)
+          .softClickable(
+            role = Role.Button,
+            onClick = onJoinClick,
+          )
           .clip(DiajakTheme.radius.buttonAndFieldShape)
           .background(
             if (isJoined) DiajakTheme.colors.darkPrimary else DiajakTheme.colors.accent
-          )
-          .clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
-            role = Role.Button,
-            onClick = onJoinClick,
           )
           .padding(horizontal = DiajakTheme.spacing.xl)
           .testTag("detail_join_button"),

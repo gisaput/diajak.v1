@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.CircleIconButton
+import com.example.ui.components.softClickable
 import com.example.ui.detail.RatingStarIcon
 import com.example.ui.map.CloseXIcon
 import com.example.ui.theme.DiajakTheme
@@ -245,11 +246,7 @@ fun WriteTraceBottomSheetContent(
       modifier = Modifier
         .fillMaxWidth()
         .height(DiajakTheme.sizes.primaryButtonHeight)
-        .clip(DiajakTheme.radius.buttonAndFieldShape)
-        .background(accentGradient)
-        .clickable(
-          interactionSource = remember { MutableInteractionSource() },
-          indication = null,
+        .softClickable(
           role = Role.Button,
           onClick = {
             val trimmed = traceText.trim()
@@ -260,6 +257,8 @@ fun WriteTraceBottomSheetContent(
             }
           },
         )
+        .clip(DiajakTheme.radius.buttonAndFieldShape)
+        .background(accentGradient)
         .testTag("write_trace_save_button"),
       contentAlignment = Alignment.Center,
     ) {

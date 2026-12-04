@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.CircleIconButton
 import com.example.ui.components.SendOutlineIcon
+import com.example.ui.components.softClickable
 import com.example.ui.map.BackChevronIcon
 import com.example.ui.theme.DiajakTheme
 import com.example.ui.theme.FigtreeFontFamily
@@ -71,6 +72,7 @@ fun ChatRoomScreen(
   onSendMessage: (String) -> Unit,
   onHeaderAvatarClick: (ChatThread) -> Unit = {},
   onSenderAvatarClick: (ChatMessage) -> Unit = {},
+  preferEmojiAvatar: Boolean = false,
   modifier: Modifier = Modifier,
 ) {
   var messageInput by remember(thread.id) { mutableStateOf("") }
@@ -91,6 +93,7 @@ fun ChatRoomScreen(
     topBar = {
       ChatRoomTopBar(
         thread = thread,
+        preferEmojiAvatar = preferEmojiAvatar,
         onBackClick = onBackClick,
         onAvatarClick = { onHeaderAvatarClick(thread) },
       )
@@ -160,7 +163,7 @@ fun ChatRoomScreen(
             } else {
               OtherMessageBubbleRow(
                 message = msg,
-                showSenderLabel = !isSameSenderAsPrev,
+                showSenderLabel = thread.showSenderLabels && !isSameSenderAsPrev,
                 showAvatar = !isSameSenderAsNext,
                 maxBubbleWidth = maxBubbleWidth,
                 onAvatarClick = { onSenderAvatarClick(msg) },
@@ -176,6 +179,7 @@ fun ChatRoomScreen(
 @Composable
 private fun ChatRoomTopBar(
   thread: ChatThread,
+  preferEmojiAvatar: Boolean,
   onBackClick: () -> Unit,
   onAvatarClick: () -> Unit,
 ) {
@@ -241,7 +245,7 @@ private fun ChatRoomTopBar(
           ),
         contentAlignment = Alignment.Center,
       ) {
-        if (thread.photoRes != null) {
+        if (thread.photoRes != null && !(preferEmojiAvatar && thread.emoji.isNotEmpty())) {
           Image(
             painter = painterResource(id = thread.photoRes),
             contentDescription = thread.title,
@@ -279,8 +283,11 @@ private fun ChatRoomTopBar(
         )
         Text(
           text = subtitleText,
-          style = DiajakTheme.typography.caption,
-          maxLines = 1,
+          style = DiajakTheme.typography.caption.copy(
+            lineHeight = if (thread.subtitleMaxLines > 1) 17.sp else DiajakTheme.typography.caption.lineHeight,
+          ),
+          maxLines = thread.subtitleMaxLines,
+          overflow = TextOverflow.Ellipsis,
         )
       }
     }
@@ -474,15 +481,13 @@ private fun ChatRoomInputBar(
         Box(
           modifier = Modifier
             .size(DiajakTheme.sizes.searchBarHeight)
-            .clip(CircleShape)
-            .background(DiajakTheme.colors.accent)
-            .semantics { contentDescription = sendDescription }
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClick = onSendClick,
             )
+            .clip(CircleShape)
+            .background(DiajakTheme.colors.accent)
+            .semantics { contentDescription = sendDescription }
             .testTag("chat_room_send_button"),
           contentAlignment = Alignment.Center,
         ) {

@@ -4,8 +4,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -60,6 +58,7 @@ import com.example.R
 import com.example.ui.components.AppPageHeader
 import com.example.ui.components.CircleIconButton
 import com.example.ui.components.LocationPinOutlineIcon
+import com.example.ui.components.softClickable
 import com.example.ui.detail.DetailSampleRepository
 import com.example.ui.map.CloseXIcon
 import com.example.ui.theme.DiajakTheme
@@ -253,14 +252,12 @@ fun ReviewScreen(
             Box(
               modifier = Modifier
                 .height(40.dp)
-                .clip(DiajakTheme.radius.buttonAndFieldShape)
-                .background(DiajakTheme.colors.surfaceSoft)
-                .clickable(
-                  interactionSource = remember { MutableInteractionSource() },
-                  indication = null,
+                .softClickable(
                   role = Role.Button,
                   onClick = { showEditDialog = true },
                 )
+                .clip(DiajakTheme.radius.buttonAndFieldShape)
+                .background(DiajakTheme.colors.surfaceSoft)
                 .padding(horizontal = 18.dp)
                 .testTag("review_edit_participant_button"),
               contentAlignment = Alignment.Center,
@@ -311,17 +308,15 @@ fun ReviewScreen(
               Box(
                 modifier = Modifier
                   .size(40.dp)
-                  .clip(CircleShape)
-                  .background(DiajakTheme.colors.background)
-                  .border(1.dp, DiajakTheme.colors.border, CircleShape)
-                  .semantics { contentDescription = decreaseCd }
-                  .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
+                  .softClickable(
                     enabled = canDecrease,
                     role = Role.Button,
                     onClick = { if (canDecrease) quantity-- },
                   )
+                  .clip(CircleShape)
+                  .background(DiajakTheme.colors.background)
+                  .border(1.dp, DiajakTheme.colors.border, CircleShape)
+                  .semantics { contentDescription = decreaseCd }
                   .testTag("review_decrease_button"),
                 contentAlignment = Alignment.Center,
               ) {
@@ -351,17 +346,15 @@ fun ReviewScreen(
               Box(
                 modifier = Modifier
                   .size(40.dp)
-                  .clip(CircleShape)
-                  .background(DiajakTheme.colors.background)
-                  .border(1.dp, DiajakTheme.colors.border, CircleShape)
-                  .semantics { contentDescription = increaseCd }
-                  .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
+                  .softClickable(
                     enabled = canIncrease,
                     role = Role.Button,
                     onClick = { if (canIncrease) quantity++ },
                   )
+                  .clip(CircleShape)
+                  .background(DiajakTheme.colors.background)
+                  .border(1.dp, DiajakTheme.colors.border, CircleShape)
+                  .semantics { contentDescription = increaseCd }
                   .testTag("review_increase_button"),
                 contentAlignment = Alignment.Center,
               ) {
@@ -506,14 +499,12 @@ private fun ReviewBottomActionBar(
           .widthIn(max = DiajakTheme.sizes.maxContentWidth)
           .fillMaxWidth()
           .height(DiajakTheme.sizes.primaryButtonHeight)
-          .clip(DiajakTheme.radius.buttonAndFieldShape)
-          .background(DiajakTheme.colors.darkPrimary)
-          .clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
+          .softClickable(
             role = Role.Button,
             onClick = onNextClick,
           )
+          .clip(DiajakTheme.radius.buttonAndFieldShape)
+          .background(DiajakTheme.colors.darkPrimary)
           .testTag("review_next_button"),
         contentAlignment = Alignment.Center,
       ) {

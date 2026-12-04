@@ -2,7 +2,6 @@ package com.example.ui.theme
 
 import androidx.compose.foundation.IndicationNodeFactory
 import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,10 +22,12 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.node.DelegatableNode
 import androidx.compose.ui.node.DrawModifierNode
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -130,6 +131,14 @@ data class DiajakTypography(
   val barcodeNumber: TextStyle,
 )
 
+@Suppress("DEPRECATION")
+private val DiajakPlatformTextStyle = PlatformTextStyle(includeFontPadding = false)
+
+private val DiajakLineHeightStyle = LineHeightStyle(
+  alignment = LineHeightStyle.Alignment.Center,
+  trim = LineHeightStyle.Trim.None,
+)
+
 fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
   DiajakTypography(
     pageTitleHeader = TextStyle(
@@ -139,6 +148,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = (-0.4).sp,
       lineHeight = 40.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     pageTitle = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -147,6 +158,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = (-0.4).sp,
       lineHeight = 30.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     sectionTitle = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -155,6 +168,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 0.sp,
       lineHeight = 25.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     profileNameSuccessTitle = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -163,6 +178,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = (-0.4).sp,
       lineHeight = 25.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     eventTitle = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -171,6 +188,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 0.sp,
       lineHeight = 21.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     eventTitleSmall = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -179,6 +198,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 0.sp,
       lineHeight = 19.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     price = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -187,6 +208,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 0.sp,
       lineHeight = 23.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     priceSmall = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -195,6 +218,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 0.sp,
       lineHeight = 20.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     overlineLabel = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -203,6 +228,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 1.sp,
       lineHeight = 16.sp,
       color = colors.textSecondary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     body = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -211,6 +238,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 0.sp,
       lineHeight = 20.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     caption = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -219,6 +248,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 0.sp,
       lineHeight = 16.sp,
       color = colors.textSecondary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     tagValue = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -227,24 +258,32 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 0.sp,
       lineHeight = 20.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     primaryButtonLabel = TextStyle(
       fontFamily = FigtreeFontFamily,
       fontWeight = FontWeight.Bold,
       fontSize = 17.sp,
       letterSpacing = 0.sp,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     changeButtonLabel = TextStyle(
       fontFamily = FigtreeFontFamily,
       fontWeight = FontWeight.Bold,
       fontSize = 15.sp,
       letterSpacing = 0.sp,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     chipLabel = TextStyle(
       fontFamily = FigtreeFontFamily,
       fontWeight = FontWeight.SemiBold,
       fontSize = 15.sp,
       letterSpacing = 0.sp,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     bottomNavLabel = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -252,6 +291,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       fontSize = 13.sp,
       letterSpacing = 0.sp,
       lineHeight = 18.sp,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     statusGreenLabel = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -259,6 +300,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       fontSize = 13.sp,
       letterSpacing = 0.sp,
       color = colors.successGreen,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     photoBadge = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -267,6 +310,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 0.sp,
       lineHeight = 14.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     stackedAvatarCount = TextStyle(
       fontFamily = FigtreeFontFamily,
@@ -274,6 +319,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       fontSize = 11.sp,
       letterSpacing = (-0.3).sp,
       color = Color(0xFFFFFFFF),
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
     barcodeNumber = TextStyle(
       fontFamily = FontFamily.Monospace,
@@ -282,6 +329,8 @@ fun createDiajakTypography(colors: DiajakColors): DiajakTypography =
       letterSpacing = 1.sp,
       lineHeight = 14.sp,
       color = colors.textPrimary,
+      platformStyle = DiajakPlatformTextStyle,
+      lineHeightStyle = DiajakLineHeightStyle,
     ),
   )
 
@@ -400,6 +449,8 @@ private object NoIndication : IndicationNodeFactory {
 @Composable
 fun AppTheme(
   darkTheme: Boolean = false,
+  @Suppress("UNUSED_PARAMETER")
+  dynamicColor: Boolean = false, // Permanently disabled so Android 12+ wallpaper tints never pollute pure white/dark surfaces
   content: @Composable () -> Unit,
 ) {
   val colors = if (darkTheme) DarkDiajakColors else LightDiajakColors
@@ -415,13 +466,20 @@ fun AppTheme(
         onPrimary = colors.onAccent,
         secondary = colors.darkPrimary,
         onSecondary = colors.onDarkPrimary,
-        background = colors.background,
+        background = Color(0xFF121212),
         onBackground = colors.textPrimary,
-        surface = colors.background,
+        surface = Color(0xFF121212),
         onSurface = colors.textPrimary,
+        surfaceDim = Color(0xFF121212),
+        surfaceBright = Color(0xFF121212),
+        surfaceContainerLowest = Color(0xFF121212),
+        surfaceContainerLow = Color(0xFF121212),
+        surfaceContainer = Color(0xFF121212),
+        surfaceContainerHigh = Color(0xFF121212),
+        surfaceContainerHighest = Color(0xFF121212),
         surfaceVariant = colors.surfaceSoft,
         onSurfaceVariant = colors.textSecondary,
-        surfaceTint = Color.Unspecified,
+        surfaceTint = Color.Transparent,
         outline = colors.border,
       )
     } else {
@@ -430,13 +488,20 @@ fun AppTheme(
         onPrimary = colors.onAccent,
         secondary = colors.darkPrimary,
         onSecondary = colors.onDarkPrimary,
-        background = colors.background,
+        background = Color(0xFFFFFFFF),
         onBackground = colors.textPrimary,
-        surface = colors.background,
+        surface = Color(0xFFFFFFFF),
         onSurface = colors.textPrimary,
+        surfaceDim = Color(0xFFFFFFFF),
+        surfaceBright = Color(0xFFFFFFFF),
+        surfaceContainerLowest = Color(0xFFFFFFFF),
+        surfaceContainerLow = Color(0xFFFFFFFF),
+        surfaceContainer = Color(0xFFFFFFFF),
+        surfaceContainerHigh = Color(0xFFFFFFFF),
+        surfaceContainerHighest = Color(0xFFFFFFFF),
         surfaceVariant = colors.surfaceSoft,
         onSurfaceVariant = colors.textSecondary,
-        surfaceTint = Color.Unspecified,
+        surfaceTint = Color.Transparent,
         outline = colors.border,
       )
     }
@@ -446,6 +511,7 @@ fun AppTheme(
       headlineMedium = diajakTypography.pageTitleHeader,
       titleLarge = diajakTypography.sectionTitle,
       titleMedium = diajakTypography.eventTitle,
+      bodyLarge = diajakTypography.body,
       bodyMedium = diajakTypography.body,
       bodySmall = diajakTypography.caption,
       labelLarge = diajakTypography.primaryButtonLabel,

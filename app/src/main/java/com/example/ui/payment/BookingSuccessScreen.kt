@@ -5,8 +5,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -59,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.example.R
+import com.example.ui.components.softClickable
 import com.example.ui.detail.DetailSampleRepository
 import com.example.ui.detail.VerifiedCheckIcon
 import com.example.ui.theme.DiajakTheme
@@ -339,8 +338,8 @@ private fun TagJejakCard(
         .shadow(
           elevation = 16.dp,
           shape = cardShape,
-          ambientColor = Color(0x1A000000),
-          spotColor = Color(0x1A000000),
+          ambientColor = Color(0x18000000),
+          spotColor = Color(0x1F000000),
         )
         .clip(cardShape)
         .background(DiajakTheme.colors.background)
@@ -611,14 +610,12 @@ private fun BookingSuccessBottomBar(
           modifier = Modifier
             .weight(1f)
             .height(DiajakTheme.sizes.primaryButtonHeight)
-            .clip(DiajakTheme.radius.buttonAndFieldShape)
-            .background(DiajakTheme.colors.darkPrimary)
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClick = onOpenGroupClick,
             )
+            .clip(DiajakTheme.radius.buttonAndFieldShape)
+            .background(DiajakTheme.colors.darkPrimary)
             .testTag("success_open_group_button"),
           contentAlignment = Alignment.Center,
         ) {
@@ -635,14 +632,12 @@ private fun BookingSuccessBottomBar(
           modifier = Modifier
             .weight(1f)
             .height(DiajakTheme.sizes.primaryButtonHeight)
-            .clip(DiajakTheme.radius.buttonAndFieldShape)
-            .background(accentGradient)
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClick = onReadyClick,
             )
+            .clip(DiajakTheme.radius.buttonAndFieldShape)
+            .background(accentGradient)
             .testTag("success_ready_button"),
           contentAlignment = Alignment.Center,
         ) {

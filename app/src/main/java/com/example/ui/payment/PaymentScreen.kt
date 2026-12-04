@@ -4,8 +4,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,6 +48,7 @@ import com.example.R
 import com.example.ui.components.AppPageHeader
 import com.example.ui.components.CircleIconButton
 import com.example.ui.components.LocationPinOutlineIcon
+import com.example.ui.components.softClickable
 import com.example.ui.detail.DetailSampleRepository
 import com.example.ui.map.CloseXIcon
 import com.example.ui.theme.DiajakTheme
@@ -383,14 +382,12 @@ private fun PaymentEditableInfoRow(
     Box(
       modifier = Modifier
         .height(40.dp)
-        .clip(DiajakTheme.radius.buttonAndFieldShape)
-        .background(DiajakTheme.colors.surfaceSoft)
-        .clickable(
-          interactionSource = remember { MutableInteractionSource() },
-          indication = null,
+        .softClickable(
           role = Role.Button,
           onClick = onChangeClick,
         )
+        .clip(DiajakTheme.radius.buttonAndFieldShape)
+        .background(DiajakTheme.colors.surfaceSoft)
         .padding(horizontal = 18.dp)
         .testTag(testTag),
       contentAlignment = Alignment.Center,
@@ -436,14 +433,12 @@ private fun PaymentBottomActionBar(
           .widthIn(max = DiajakTheme.sizes.maxContentWidth)
           .fillMaxWidth()
           .height(DiajakTheme.sizes.primaryButtonHeight)
-          .clip(DiajakTheme.radius.buttonAndFieldShape)
-          .background(buttonGradient)
-          .clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
+          .softClickable(
             role = Role.Button,
             onClick = onOkClick,
           )
+          .clip(DiajakTheme.radius.buttonAndFieldShape)
+          .background(buttonGradient)
           .testTag("payment_ok_button"),
         contentAlignment = Alignment.Center,
       ) {

@@ -45,11 +45,14 @@ fun CategoryChip(
     label = "chip_text",
   )
   val iconTint = if (selected) DiajakTheme.colors.onDarkPrimary else inactiveIconTint
-  val interactionSource = remember { MutableInteractionSource() }
 
   Row(
     modifier = modifier
       .height(DiajakTheme.sizes.chipHeight)
+      .softClickable(
+        role = Role.Tab,
+        onClick = onClick,
+      )
       .clip(CircleShape)
       .background(backgroundColor)
       .then(
@@ -64,12 +67,6 @@ fun CategoryChip(
         }
       )
       .semantics { this.selected = selected }
-      .clickable(
-        interactionSource = interactionSource,
-        indication = null,
-        role = Role.Tab,
-        onClick = onClick,
-      )
       .padding(horizontal = DiajakTheme.spacing.md),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(DiajakTheme.spacing.xs),

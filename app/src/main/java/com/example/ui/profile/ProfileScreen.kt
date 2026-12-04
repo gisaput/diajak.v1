@@ -1,5 +1,6 @@
 package com.example.ui.profile
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -51,6 +53,9 @@ import com.example.R
 import com.example.ui.components.AppPageHeader
 import com.example.ui.components.BellOutlineIcon
 import com.example.ui.components.CircleIconButton
+import com.example.ui.components.softClickable
+import com.example.ui.components.softRowClickable
+import com.example.ui.map.BackChevronIcon
 import com.example.ui.theme.DiajakTheme
 import com.example.ui.theme.FigtreeFontFamily
 
@@ -71,8 +76,15 @@ fun ProfileScreen(
   onViewOwnProfileClick: () -> Unit = {},
   onNotificationClick: () -> Unit = {},
   onSwitchToCreatorMode: () -> Unit = {},
+  onLogoutClick: () -> Unit = {},
+  switchModeLabel: String = stringResource(R.string.profile_switch_creator_mode),
+  onBackClick: (() -> Unit)? = null,
   modifier: Modifier = Modifier,
+  bottomBar: @Composable () -> Unit = {},
 ) {
+  if (onBackClick != null) {
+    BackHandler(onBack = onBackClick)
+  }
   var activeDialog by remember { mutableStateOf<ProfileDialogState?>(null) }
 
   val context = LocalContext.current
@@ -101,6 +113,20 @@ fun ProfileScreen(
       AppPageHeader(
         title = stringResource(R.string.profile_title),
         modifier = Modifier.statusBarsPadding(),
+        leadingContent = onBackClick?.let { backClick ->
+          {
+            CircleIconButton(
+              onClick = backClick,
+              contentDescription = stringResource(R.string.cd_back),
+              modifier = Modifier.testTag("profile_back_button"),
+            ) {
+              BackChevronIcon(
+                tint = DiajakTheme.colors.textPrimary,
+                size = 20.dp,
+              )
+            }
+          }
+        },
         trailingContent = {
           CircleIconButton(
             onClick = onNotificationClick,
@@ -115,6 +141,7 @@ fun ProfileScreen(
         },
       )
     },
+    bottomBar = bottomBar,
   ) { innerPadding ->
     Box(
       modifier = Modifier
@@ -178,20 +205,18 @@ fun ProfileScreen(
                   .align(Alignment.BottomEnd)
                   .offset(x = 2.dp, y = 0.dp)
                   .size(34.dp)
-                  .shadow(
-                    elevation = 4.dp,
-                    shape = CircleShape,
-                    ambientColor = DiajakTheme.colors.shadow,
-                    spotColor = DiajakTheme.colors.shadow,
-                  )
-                  .clip(CircleShape)
-                  .background(DiajakTheme.colors.background)
-                  .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
+                  .softClickable(
                     role = Role.Button,
                     onClick = onEditProfileClick,
                   )
+                  .shadow(
+                    elevation = 4.dp,
+                    shape = CircleShape,
+                    ambientColor = Color(0x18000000),
+                    spotColor = Color(0x1F000000),
+                  )
+                  .clip(CircleShape)
+                  .background(DiajakTheme.colors.background)
                   .semantics { contentDescription = cameraBadgeCd }
                   .testTag("profile_camera_button"),
                 contentAlignment = Alignment.Center,
@@ -370,20 +395,18 @@ fun ProfileScreen(
         Row(
           modifier = Modifier
             .height(56.dp)
-            .shadow(
-              elevation = 6.dp,
-              shape = CircleShape,
-              ambientColor = DiajakTheme.colors.shadow,
-              spotColor = DiajakTheme.colors.shadow,
-            )
-            .clip(CircleShape)
-            .background(DiajakTheme.colors.darkPrimary)
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClick = onSwitchToCreatorMode,
             )
+            .shadow(
+              elevation = 6.dp,
+              shape = CircleShape,
+              ambientColor = Color(0x18000000),
+              spotColor = Color(0x1F000000),
+            )
+            .clip(CircleShape)
+            .background(DiajakTheme.colors.darkPrimary)
             .padding(horizontal = 24.dp)
             .testTag("profile_switch_creator_button"),
           verticalAlignment = Alignment.CenterVertically,
@@ -394,7 +417,7 @@ fun ProfileScreen(
             size = 22.dp,
           )
           Text(
-            text = stringResource(R.string.profile_switch_creator_mode),
+            text = switchModeLabel,
             fontFamily = FigtreeFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 16.sp,
@@ -459,7 +482,12 @@ fun ProfileScreen(
           }
         },
         confirmButton = {
-          TextButton(onClick = { activeDialog = null }) {
+          TextButton(
+            onClick = {
+              activeDialog = null
+              onLogoutClick()
+            },
+          ) {
             Text(
               text = stringResource(R.string.profile_dialog_logout_confirm),
               style = DiajakTheme.typography.changeButtonLabel.copy(color = DiajakTheme.colors.accent),
@@ -494,9 +522,7 @@ private fun ProfileMenuRow(
     Row(
       modifier = Modifier
         .fillMaxWidth()
-        .clickable(
-          interactionSource = remember { MutableInteractionSource() },
-          indication = null,
+        .softRowClickable(
           role = Role.Button,
           onClick = onClick,
         )

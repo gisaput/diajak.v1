@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.AppPageHeader
 import com.example.ui.components.LocationPinOutlineIcon
+import com.example.ui.components.softClickable
 import com.example.ui.theme.DiajakTheme
 import com.example.ui.theme.FigtreeFontFamily
 
@@ -308,11 +309,14 @@ private fun FavoriteFilterChipsRow(
       key = { it.id },
     ) { filter ->
       val isSelected = filter == selectedFilter
-      val interactionSource = remember(filter.id) { MutableInteractionSource() }
 
       Box(
         modifier = Modifier
           .height(DiajakTheme.sizes.chipHeight)
+          .softClickable(
+            role = Role.Tab,
+            onClick = { onSelectFilter(filter) },
+          )
           .clip(CircleShape)
           .background(
             if (isSelected) DiajakTheme.colors.darkPrimary else DiajakTheme.colors.background
@@ -325,12 +329,6 @@ private fun FavoriteFilterChipsRow(
             }
           )
           .semantics { this.selected = isSelected }
-          .clickable(
-            interactionSource = interactionSource,
-            indication = null,
-            role = Role.Tab,
-            onClick = { onSelectFilter(filter) },
-          )
           .padding(horizontal = DiajakTheme.spacing.md)
           .testTag("favorite_filter_${filter.id}"),
         contentAlignment = Alignment.Center,
@@ -364,13 +362,11 @@ fun EventCardGrid(
 
   Column(
     modifier = modifier
-      .testTag("favorite_card_${event.id}")
-      .clickable(
-        interactionSource = remember { MutableInteractionSource() },
-        indication = null,
+      .softClickable(
         role = Role.Button,
         onClick = onClick,
-      ),
+      )
+      .testTag("favorite_card_${event.id}"),
   ) {
     // 1:1 Thumbnail (minHeight 128dp, corner radius 16dp)
     Box(

@@ -3,8 +3,6 @@ package com.example.ui.messages
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.AppPageHeader
+import com.example.ui.components.softClickable
+import com.example.ui.components.softRowClickable
 import com.example.ui.theme.DiajakTheme
 import com.example.ui.theme.FigtreeFontFamily
 
@@ -166,11 +166,14 @@ private fun MessageSegmentFilterRow(
   ) {
     MessageSegment.entries.forEach { segment ->
       val isSelected = segment == selectedSegment
-      val interactionSource = remember(segment.id) { MutableInteractionSource() }
 
       Box(
         modifier = Modifier
           .height(DiajakTheme.sizes.chipHeight)
+          .softClickable(
+            role = Role.Tab,
+            onClick = { onSelectSegment(segment) },
+          )
           .clip(CircleShape)
           .background(
             if (isSelected) DiajakTheme.colors.darkPrimary else DiajakTheme.colors.background
@@ -183,12 +186,6 @@ private fun MessageSegmentFilterRow(
             }
           )
           .semantics { this.selected = isSelected }
-          .clickable(
-            interactionSource = interactionSource,
-            indication = null,
-            role = Role.Tab,
-            onClick = { onSelectSegment(segment) },
-          )
           .padding(horizontal = 18.dp)
           .testTag("message_segment_${segment.id}"),
         contentAlignment = Alignment.Center,
@@ -217,9 +214,7 @@ private fun FlatThreadRow(
   Column(
     modifier = Modifier
       .fillMaxWidth()
-      .clickable(
-        interactionSource = remember { MutableInteractionSource() },
-        indication = null,
+      .softRowClickable(
         role = Role.Button,
         onClick = onClick,
       )

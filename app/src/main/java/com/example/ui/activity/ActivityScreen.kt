@@ -5,8 +5,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,6 +62,7 @@ import com.example.ui.components.AppPageHeader
 import com.example.ui.components.CircleIconButton
 import com.example.ui.components.PlusIcon
 import com.example.ui.components.TagCardHorizontal
+import com.example.ui.components.softClickable
 import com.example.ui.detail.RatingStarIcon
 import com.example.ui.theme.DiajakTheme
 import com.example.ui.theme.FigtreeFontFamily
@@ -225,7 +224,9 @@ fun ActivityScreen(
   selectedSegment: ActivitySegment = ActivitySegment.DIAJAK,
   onSegmentSelected: (ActivitySegment) -> Unit = {},
   extraDiajakItems: List<ActivityTagItem> = emptyList(),
+  extraAjakanItems: List<ActivityTagItem> = emptyList(),
   traceReviews: Map<String, TraceReview> = emptyMap(),
+  onCreateEventClick: (() -> Unit)? = null,
   onWriteTraceClick: (ActivityTagItem) -> Unit = {},
   onTagClick: (ActivityTagItem) -> Unit = {},
   bottomBar: @Composable () -> Unit = {},
@@ -236,6 +237,7 @@ fun ActivityScreen(
   val visibleItems = remember(
     selectedSegment,
     extraDiajakItems,
+    extraAjakanItems,
     customAjakanItems.toList(),
   ) {
     when (selectedSegment) {
@@ -248,7 +250,10 @@ fun ActivityScreen(
           ActivitySampleData.jejakItems
         merged.distinctBy { it.eventId }
       }
-      ActivitySegment.AJAKAN -> customAjakanItems + ActivitySampleData.ajakanItems
+      ActivitySegment.AJAKAN -> {
+        val merged = extraAjakanItems + customAjakanItems + ActivitySampleData.ajakanItems
+        merged.distinctBy { it.eventId }
+      }
     }
   }
 
@@ -264,7 +269,13 @@ fun ActivityScreen(
         trailingContent = {
           CircleIconButton(
             contentDescription = stringResource(R.string.cd_create_activity),
-            onClick = { showCreateDialog = true },
+            onClick = {
+              if (onCreateEventClick != null) {
+                onCreateEventClick()
+              } else {
+                showCreateDialog = true
+              }
+            },
             modifier = Modifier.testTag("activity_create_button"),
           ) {
             PlusIcon(
@@ -375,11 +386,14 @@ private fun ActivitySegmentFilterRow(
   ) {
     ActivitySegment.entries.forEach { segment ->
       val isSelected = segment == selectedSegment
-      val interactionSource = remember(segment.id) { MutableInteractionSource() }
 
       Box(
         modifier = Modifier
           .height(DiajakTheme.sizes.chipHeight)
+          .softClickable(
+            role = Role.Tab,
+            onClick = { onSelectSegment(segment) },
+          )
           .clip(CircleShape)
           .background(
             if (isSelected) DiajakTheme.colors.darkPrimary else DiajakTheme.colors.background
@@ -392,12 +406,6 @@ private fun ActivitySegmentFilterRow(
             }
           )
           .semantics { this.selected = isSelected }
-          .clickable(
-            interactionSource = interactionSource,
-            indication = null,
-            role = Role.Tab,
-            onClick = { onSelectSegment(segment) },
-          )
           .padding(horizontal = 18.dp)
           .testTag("activity_segment_${segment.id}"),
         contentAlignment = Alignment.Center,
@@ -587,15 +595,14 @@ private fun TraceTimelineCard(
   Box(
     modifier = modifier
       .fillMaxWidth()
-      .clip(cardShape)
-      .background(DiajakTheme.colors.background)
-      .border(1.dp, DiajakTheme.colors.border, cardShape)
-      .clickable(
-        interactionSource = remember { MutableInteractionSource() },
-        indication = null,
+      .softClickable(
+        scaleDown = 0.985f,
         role = Role.Button,
         onClick = onCardClick,
       )
+      .clip(cardShape)
+      .background(DiajakTheme.colors.background)
+      .border(1.dp, DiajakTheme.colors.border, cardShape)
       .padding(DiajakTheme.spacing.md)
       .testTag("jejak_card_${item.eventId}"),
   ) {
@@ -657,14 +664,12 @@ private fun TraceTimelineCard(
           Box(
             modifier = Modifier
               .height(40.dp)
-              .clip(DiajakTheme.radius.buttonAndFieldShape)
-              .background(DiajakTheme.colors.surfaceSoft)
-              .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
+              .softClickable(
                 role = Role.Button,
                 onClick = onWriteTraceClick,
               )
+              .clip(DiajakTheme.radius.buttonAndFieldShape)
+              .background(DiajakTheme.colors.surfaceSoft)
               .padding(horizontal = 20.dp)
               .testTag("jejak_write_button_${item.eventId}"),
             contentAlignment = Alignment.Center,

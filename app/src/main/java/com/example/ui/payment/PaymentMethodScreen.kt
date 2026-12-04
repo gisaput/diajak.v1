@@ -3,8 +3,6 @@ package com.example.ui.payment
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +47,8 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.AppPageHeader
 import com.example.ui.components.CircleIconButton
+import com.example.ui.components.softClickable
+import com.example.ui.components.softRowClickable
 import com.example.ui.map.CloseXIcon
 import com.example.ui.theme.DiajakTheme
 import com.example.ui.theme.FigtreeFontFamily
@@ -222,15 +222,11 @@ private fun PaymentMethodRow(
   selected: Boolean,
   onClick: () -> Unit,
 ) {
-  val interactionSource = remember(option.id) { MutableInteractionSource() }
-
   Row(
     modifier = Modifier
       .fillMaxWidth()
       .semantics { this.selected = selected }
-      .clickable(
-        interactionSource = interactionSource,
-        indication = null,
+      .softRowClickable(
         role = Role.RadioButton,
         onClick = onClick,
       )
@@ -335,14 +331,12 @@ private fun PaymentMethodBottomActionBar(
           .widthIn(max = DiajakTheme.sizes.maxContentWidth)
           .fillMaxWidth()
           .height(DiajakTheme.sizes.primaryButtonHeight)
-          .clip(DiajakTheme.radius.buttonAndFieldShape)
-          .background(DiajakTheme.colors.darkPrimary)
-          .clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
+          .softClickable(
             role = Role.Button,
             onClick = onNextClick,
           )
+          .clip(DiajakTheme.radius.buttonAndFieldShape)
+          .background(DiajakTheme.colors.darkPrimary)
           .testTag("payment_method_next_button"),
         contentAlignment = Alignment.Center,
       ) {

@@ -10,8 +10,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,6 +60,7 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.components.AppPageHeader
 import com.example.ui.components.CircleIconButton
+import com.example.ui.components.softClickable
 import com.example.ui.map.BackChevronIcon
 import com.example.ui.theme.DiajakTheme
 import com.example.ui.theme.FigtreeFontFamily
@@ -177,11 +176,7 @@ fun EditProfileScreen(
           Row(
             modifier = Modifier
               .height(40.dp)
-              .clip(DiajakTheme.radius.buttonAndFieldShape)
-              .background(DiajakTheme.colors.surfaceSoft)
-              .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
+              .softClickable(
                 role = Role.Button,
                 onClick = {
                   photoPickerLauncher.launch(
@@ -189,6 +184,8 @@ fun EditProfileScreen(
                   )
                 },
               )
+              .clip(DiajakTheme.radius.buttonAndFieldShape)
+              .background(DiajakTheme.colors.surfaceSoft)
               .padding(horizontal = 18.dp)
               .testTag("edit_profile_add_photo_button"),
             verticalAlignment = Alignment.CenterVertically,
@@ -245,11 +242,7 @@ fun EditProfileScreen(
             .fillMaxWidth()
             .padding(horizontal = DiajakTheme.spacing.screenHorizontal)
             .height(DiajakTheme.sizes.primaryButtonHeight)
-            .clip(DiajakTheme.radius.buttonAndFieldShape)
-            .background(DiajakTheme.colors.darkPrimary)
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClick = {
                 val finalName = nameDraft.trim().ifEmpty { initialName }
@@ -258,6 +251,8 @@ fun EditProfileScreen(
                 onSaveClick(finalName, finalCity, finalAbout, photoUriDraft)
               },
             )
+            .clip(DiajakTheme.radius.buttonAndFieldShape)
+            .background(DiajakTheme.colors.darkPrimary)
             .testTag("edit_profile_save_button"),
           contentAlignment = Alignment.Center,
         ) {

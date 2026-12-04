@@ -302,6 +302,53 @@ fun NavMessageBubbleIcon(
 }
 
 @Composable
+fun NavWalletOutlineIcon(
+  tint: Color,
+  strokeWidth: Dp,
+  modifier: Modifier = Modifier,
+  size: Dp = 24.dp,
+) {
+  Canvas(modifier = modifier.size(size)) {
+    val s = this.size.width / 24f
+    val stroke = Stroke(width = strokeWidth.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+    // Main wallet body
+    drawRoundRect(
+      color = tint,
+      topLeft = Offset(3.4f * s, 6.8f * s),
+      size = Size(16.6f * s, 13.0f * s),
+      cornerRadius = CornerRadius(2.8f * s, 2.8f * s),
+      style = stroke,
+    )
+    // Top pocket lip
+    val topLip = Path().apply {
+      moveTo(5.0f * s, 6.8f * s)
+      lineTo(5.0f * s, 5.4f * s)
+      cubicTo(5.0f * s, 4.4f * s, 5.8f * s, 3.8f * s, 6.8f * s, 3.8f * s)
+      lineTo(17.4f * s, 3.8f * s)
+      cubicTo(18.2f * s, 3.8f * s, 18.8f * s, 4.4f * s, 18.8f * s, 5.2f * s)
+      lineTo(18.8f * s, 6.8f * s)
+    }
+    drawPath(topLip, color = tint, style = stroke)
+    // Right clasp pocket
+    val clasp = Path().apply {
+      moveTo(20.0f * s, 10.8f * s)
+      lineTo(15.6f * s, 10.8f * s)
+      cubicTo(14.5f * s, 10.8f * s, 13.8f * s, 11.6f * s, 13.8f * s, 12.6f * s)
+      lineTo(13.8f * s, 14.0f * s)
+      cubicTo(13.8f * s, 15.0f * s, 14.5f * s, 15.8f * s, 15.6f * s, 15.8f * s)
+      lineTo(20.0f * s, 15.8f * s)
+    }
+    drawPath(clasp, color = tint, style = stroke)
+    // Clasp dot
+    drawCircle(
+      color = tint,
+      radius = 0.95f * s,
+      center = Offset(16.3f * s, 13.3f * s),
+    )
+  }
+}
+
+@Composable
 fun PlusIcon(
   tint: Color,
   modifier: Modifier = Modifier,
@@ -353,6 +400,65 @@ fun SendOutlineIcon(
       strokeWidth = stroke.width,
       cap = StrokeCap.Round,
     )
+  }
+}
+
+@Composable
+fun GoogleLogoIcon(
+  modifier: Modifier = Modifier,
+  size: Dp = 24.dp,
+) {
+  Canvas(modifier = modifier.size(size)) {
+    val s = this.size.width / 24f
+
+    val bluePath = Path().apply {
+      moveTo(22.56f * s, 12.25f * s)
+      cubicTo(22.56f * s, 11.47f * s, 22.49f * s, 10.72f * s, 22.36f * s, 10.00f * s)
+      lineTo(12.00f * s, 10.00f * s)
+      lineTo(12.00f * s, 14.26f * s)
+      lineTo(17.92f * s, 14.26f * s)
+      cubicTo(17.66f * s, 15.63f * s, 16.88f * s, 16.79f * s, 15.71f * s, 17.57f * s)
+      lineTo(19.28f * s, 20.34f * s)
+      cubicTo(21.36f * s, 18.42f * s, 22.56f * s, 15.60f * s, 22.56f * s, 12.25f * s)
+      close()
+    }
+    drawPath(path = bluePath, color = Color(0xFF4285F4))
+
+    val greenPath = Path().apply {
+      moveTo(12.00f * s, 23.00f * s)
+      cubicTo(14.97f * s, 23.00f * s, 17.46f * s, 22.02f * s, 19.28f * s, 20.34f * s)
+      lineTo(15.71f * s, 17.57f * s)
+      cubicTo(14.73f * s, 18.23f * s, 13.48f * s, 18.63f * s, 12.00f * s, 18.63f * s)
+      cubicTo(9.14f * s, 18.63f * s, 6.71f * s, 16.70f * s, 5.84f * s, 14.10f * s)
+      lineTo(2.18f * s, 16.93f * s)
+      cubicTo(3.99f * s, 20.53f * s, 7.70f * s, 23.00f * s, 12.00f * s, 23.00f * s)
+      close()
+    }
+    drawPath(path = greenPath, color = Color(0xFF34A853))
+
+    val yellowPath = Path().apply {
+      moveTo(5.84f * s, 14.10f * s)
+      cubicTo(5.62f * s, 13.44f * s, 5.49f * s, 12.74f * s, 5.49f * s, 12.00f * s)
+      cubicTo(5.49f * s, 11.27f * s, 5.62f * s, 10.57f * s, 5.84f * s, 9.91f * s)
+      lineTo(2.18f * s, 7.07f * s)
+      cubicTo(1.43f * s, 8.55f * s, 1.00f * s, 10.22f * s, 1.00f * s, 12.00f * s)
+      cubicTo(1.00f * s, 13.78f * s, 1.43f * s, 15.45f * s, 2.18f * s, 16.93f * s)
+      lineTo(5.84f * s, 14.10f * s)
+      close()
+    }
+    drawPath(path = yellowPath, color = Color(0xFFFBBC05))
+
+    val redPath = Path().apply {
+      moveTo(12.00f * s, 5.38f * s)
+      cubicTo(13.62f * s, 5.38f * s, 15.06f * s, 5.94f * s, 16.21f * s, 7.02f * s)
+      lineTo(19.36f * s, 3.87f * s)
+      cubicTo(17.45f * s, 2.09f * s, 14.97f * s, 1.00f * s, 12.00f * s, 1.00f * s)
+      cubicTo(7.70f * s, 1.00f * s, 3.99f * s, 3.47f * s, 2.18f * s, 7.07f * s)
+      lineTo(5.84f * s, 9.91f * s)
+      cubicTo(6.71f * s, 7.31f * s, 9.14f * s, 5.38f * s, 12.00f * s, 5.38f * s)
+      close()
+    }
+    drawPath(path = redPath, color = Color(0xFFEA4335))
   }
 }
 

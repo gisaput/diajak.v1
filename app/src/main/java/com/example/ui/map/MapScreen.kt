@@ -11,6 +11,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -93,6 +94,7 @@ import com.example.ui.components.CategoryStopwatchIcon
 import com.example.ui.components.CircleIconButton
 import com.example.ui.components.HeartIcon
 import com.example.ui.components.LocationPinOutlineIcon
+import com.example.ui.components.softClickable
 import com.example.ui.theme.DiajakTheme
 import com.example.ui.theme.FigtreeFontFamily
 import kotlin.math.roundToInt
@@ -450,6 +452,7 @@ private fun FloatingMapSearchBar(
 ) {
   val focusRequester = remember { FocusRequester() }
   val keyboardController = LocalSoftwareKeyboardController.current
+  val floatingGlassBg = if (DiajakTheme.colors.isLight) Color(0xEBFFFFFF) else Color(0xEB1C1C1E)
 
   Row(
     modifier = modifier
@@ -459,11 +462,12 @@ private fun FloatingMapSearchBar(
       .shadow(
         elevation = 4.dp,
         shape = CircleShape,
-        ambientColor = Color(0x24000000),
-        spotColor = Color(0x24000000),
+        ambientColor = Color(0x18000000),
+        spotColor = Color(0x1F000000),
       )
       .clip(CircleShape)
-      .background(DiajakTheme.colors.background)
+      .background(floatingGlassBg)
+      .border(0.75.dp, Color(0x1A000000), CircleShape)
       .padding(horizontal = 6.dp),
     verticalAlignment = Alignment.CenterVertically,
   ) {
@@ -598,8 +602,8 @@ private fun MapCategoryChipsRow(
         modifier = Modifier.shadow(
           elevation = 2.dp,
           shape = CircleShape,
-          ambientColor = Color(0x1C000000),
-          spotColor = Color(0x1C000000),
+          ambientColor = Color(0x18000000),
+          spotColor = Color(0x1F000000),
         ),
       ) {
         CategoryChip(
@@ -652,24 +656,31 @@ private fun MapPricePin(
   val yPos = (containerHeightPx * yFraction - pinSize.height / 2f)
     .coerceIn(0f, (containerHeightPx - pinSize.height).coerceAtLeast(0f))
 
+  val floatingGlassBg = if (DiajakTheme.colors.isLight) Color(0xEBFFFFFF) else Color(0xEB1C1C1E)
+
   Box(
     modifier = modifier
       .offset { IntOffset(xPos.roundToInt(), yPos.roundToInt()) }
       .onSizeChanged { pinSize = it }
       .scale(scale)
+      .softClickable(
+        role = Role.Button,
+        onClick = onClick,
+      )
       .shadow(
         elevation = if (selected) 6.dp else 4.dp,
         shape = CircleShape,
-        ambientColor = Color(0x28000000),
-        spotColor = Color(0x28000000),
+        ambientColor = Color(0x18000000),
+        spotColor = Color(0x1F000000),
       )
       .clip(CircleShape)
-      .background(if (selected) DiajakTheme.colors.accent else DiajakTheme.colors.background)
-      .clickable(
-        interactionSource = remember { MutableInteractionSource() },
-        indication = null,
-        role = Role.Button,
-        onClick = onClick,
+      .background(if (selected) DiajakTheme.colors.accent else floatingGlassBg)
+      .then(
+        if (selected) {
+          Modifier
+        } else {
+          Modifier.border(0.75.dp, Color(0x1A000000), CircleShape)
+        },
       )
       .padding(horizontal = 14.dp, vertical = 8.dp),
     contentAlignment = Alignment.Center,
@@ -705,20 +716,18 @@ private fun FloatingEventPreviewCard(
 
   Box(
     modifier = modifier
-      .shadow(
-        elevation = 8.dp,
-        shape = DiajakTheme.radius.largeCardShape,
-        ambientColor = Color(0x28000000),
-        spotColor = Color(0x28000000),
-      )
-      .clip(DiajakTheme.radius.largeCardShape)
-      .background(DiajakTheme.colors.background)
-      .clickable(
-        interactionSource = remember { MutableInteractionSource() },
-        indication = null,
+      .softClickable(
         role = Role.Button,
         onClick = onClick,
       )
+      .shadow(
+        elevation = 8.dp,
+        shape = DiajakTheme.radius.largeCardShape,
+        ambientColor = Color(0x18000000),
+        spotColor = Color(0x1F000000),
+      )
+      .clip(DiajakTheme.radius.largeCardShape)
+      .background(DiajakTheme.colors.background)
       .padding(DiajakTheme.spacing.md)
       .testTag("map_preview_card"),
   ) {
@@ -813,8 +822,8 @@ private fun MapEmptyResultsBanner(
       .shadow(
         elevation = 8.dp,
         shape = DiajakTheme.radius.largeCardShape,
-        ambientColor = Color(0x28000000),
-        spotColor = Color(0x28000000),
+        ambientColor = Color(0x18000000),
+        spotColor = Color(0x1F000000),
       )
       .clip(DiajakTheme.radius.largeCardShape)
       .background(DiajakTheme.colors.background)
@@ -839,12 +848,11 @@ private fun MapEmptyResultsBanner(
       style = DiajakTheme.typography.changeButtonLabel,
       color = DiajakTheme.colors.accent,
       modifier = Modifier
-        .clip(DiajakTheme.radius.badgeAndTileShape)
-        .clickable(
-          interactionSource = remember { MutableInteractionSource() },
-          indication = null,
+        .softClickable(
+          role = Role.Button,
           onClick = onResetFilters,
         )
+        .clip(DiajakTheme.radius.badgeAndTileShape)
         .padding(horizontal = 8.dp, vertical = 6.dp),
     )
   }

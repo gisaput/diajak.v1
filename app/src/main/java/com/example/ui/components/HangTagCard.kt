@@ -79,8 +79,8 @@ fun HangTagCard(
         .shadow(
           elevation = 16.dp,
           shape = cardShape,
-          ambientColor = Color(0x1A000000),
-          spotColor = Color(0x1A000000),
+          ambientColor = Color(0x18000000),
+          spotColor = Color(0x1F000000),
         )
         .clip(cardShape)
         .background(DiajakTheme.colors.background)

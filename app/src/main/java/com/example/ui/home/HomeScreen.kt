@@ -88,6 +88,7 @@ import com.example.ui.components.HeartIcon
 import com.example.ui.components.LocationPinOutlineIcon
 import com.example.ui.components.SearchOutlineIcon
 import com.example.ui.components.StackedAvatars
+import com.example.ui.components.softClickable
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -101,6 +102,7 @@ import kotlinx.coroutines.delay
 fun HomeScreen(
   modifier: Modifier = Modifier,
   userName: String = "Anggy",
+  eventsSource: List<HomeEventItem> = HomeSampleData.events,
   favoriteIds: Set<String> = emptySet(),
   onToggleFavorite: (String) -> Unit = {},
   onSearchSubmit: (String) -> Unit = {},
@@ -150,8 +152,8 @@ fun HomeScreen(
     EventCategory.entries.firstOrNull { it.id == selectedCategoryId } ?: EventCategory.ALL
   }
 
-  val events = remember(selectedCategory, favoriteIds) {
-    HomeSampleData.events
+  val events = remember(eventsSource, selectedCategory, favoriteIds) {
+    eventsSource
       .map { item -> item.copy(isFavorite = item.id in favoriteIds) }
       .filter { item ->
         selectedCategory == EventCategory.ALL || selectedCategory in item.categories
@@ -461,7 +463,6 @@ private fun HomeEventCard(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val interactionSource = remember { MutableInteractionSource() }
   val heartScale by animateFloatAsState(
     targetValue = if (event.isFavorite) 1.12f else 1f,
     animationSpec = spring(
@@ -474,13 +475,12 @@ private fun HomeEventCard(
   Column(
     modifier = modifier
       .fillMaxWidth()
-      .testTag("event_card_${event.id}")
-      .clickable(
-        interactionSource = interactionSource,
-        indication = null,
+      .softClickable(
+        scaleDown = 0.985f,
         role = Role.Button,
         onClick = onClick,
-      ),
+      )
+      .testTag("event_card_${event.id}"),
   ) {
     // 4:3 Media Area
     Box(

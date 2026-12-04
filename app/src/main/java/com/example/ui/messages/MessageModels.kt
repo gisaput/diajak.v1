@@ -36,6 +36,8 @@ data class ChatThread(
   @DrawableRes val photoRes: Int? = null,
   val emoji: String = "",
   val messages: List<ChatMessage>,
+  val showSenderLabels: Boolean = true,
+  val subtitleMaxLines: Int = 1,
 ) {
   val lastMessagePreview: String
     get() = messages.lastOrNull()?.text.orEmpty()
@@ -120,7 +122,7 @@ object MessageSampleData {
           senderInitial = "E",
           avatarColor = creatorPink,
           isCreator = true,
-          text = "Selamat datang di grup! Cek jadwal bracket & check-in jam 18.45 WIB ya.",
+          text = "Selamat datang di grup! Kenalan dulu yuk.",
         ),
         ChatMessage(
           id = "es_2",
@@ -132,6 +134,14 @@ object MessageSampleData {
         ),
         ChatMessage(
           id = "es_3",
+          senderId = "member_rina",
+          senderName = "Rina",
+          senderInitial = "R",
+          avatarColor = memberBlue,
+          text = "Ada yang dari Bandung juga?",
+        ),
+        ChatMessage(
+          id = "es_4",
           senderId = "member_dimas",
           senderName = "Dimas",
           senderInitial = "D",
@@ -322,4 +332,99 @@ object MessageSampleData {
       ),
     )
   }
+
+  val initialCreatorMemberThreads: List<ChatThread> = listOf(
+    ChatThread(
+      id = "creator_dm_member_rina",
+      eventId = "esport_sparring",
+      title = "Rina",
+      subtitleType = "Anggota · Community E-Sport Sparring Night & Watch Party",
+      segment = MessageSegment.KREATOR,
+      gradientColors = listOf(Color(0xFF4A90E2), Color(0xFF4A90E2)),
+      photoRes = null,
+      emoji = "",
+      showSenderLabels = false,
+      subtitleMaxLines = 2,
+      messages = listOf(
+        ChatMessage(
+          id = "cdm_rina_1",
+          senderId = "member_rina",
+          senderName = "Rina",
+          senderInitial = "R",
+          avatarColor = Color(0xFF4A90E2),
+          isCreator = false,
+          text = "Halo! Aku mau tanya soal ajakannya, boleh?",
+        ),
+      ),
+    ),
+    ChatThread(
+      id = "creator_dm_member_dimas",
+      eventId = "esport_sparring",
+      title = "Dimas",
+      subtitleType = "Anggota · Community E-Sport Sparring Night & Watch Party",
+      segment = MessageSegment.KREATOR,
+      gradientColors = listOf(Color(0xFF5CA974), Color(0xFF5CA974)),
+      photoRes = null,
+      emoji = "",
+      showSenderLabels = false,
+      subtitleMaxLines = 2,
+      messages = listOf(
+        ChatMessage(
+          id = "cdm_dimas_1",
+          senderId = "member_dimas",
+          senderName = "Dimas",
+          senderInitial = "D",
+          avatarColor = Color(0xFF5CA974),
+          isCreator = false,
+          text = "Halo! Aku mau tanya soal ajakannya, boleh?",
+        ),
+      ),
+    ),
+    ChatThread(
+      id = "creator_dm_member_salsa",
+      eventId = "esport_sparring",
+      title = "Salsa",
+      subtitleType = "Anggota · Community E-Sport Sparring Night & Watch Party",
+      segment = MessageSegment.KREATOR,
+      gradientColors = listOf(Color(0xFF5CA974), Color(0xFF5CA974)),
+      photoRes = null,
+      emoji = "",
+      showSenderLabels = false,
+      subtitleMaxLines = 2,
+      messages = listOf(
+        ChatMessage(
+          id = "cdm_salsa_1",
+          senderId = "member_salsa",
+          senderName = "Salsa",
+          senderInitial = "S",
+          avatarColor = Color(0xFF5CA974),
+          isCreator = false,
+          text = "Halo! Aku mau tanya soal ajakannya, boleh?",
+        ),
+      ),
+    ),
+    ChatThread(
+      id = "creator_dm_rev_bagas",
+      eventId = "esport_sparring",
+      title = "Bagas",
+      subtitleType = "Anggota · Community E-Sport Sparring Night & Watch Party",
+      segment = MessageSegment.KREATOR,
+      gradientColors = listOf(Color(0xFF4A90E2), Color(0xFF4A90E2)),
+      photoRes = null,
+      emoji = "",
+      showSenderLabels = false,
+      subtitleMaxLines = 2,
+      messages = listOf(
+        ChatMessage(
+          id = "cdm_bagas_1",
+          senderId = "rev_bagas",
+          senderName = "Bagas",
+          senderInitial = "B",
+          avatarColor = Color(0xFF4A90E2),
+          isCreator = false,
+          text = "Halo! Aku mau tanya soal ajakannya, boleh?",
+        ),
+      ),
+    ),
+  )
 }

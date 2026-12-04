@@ -170,6 +170,17 @@ object UserProfileRepository {
       jejakEvents = listOf(eventCard("fun_run_5k"), eventCard("futsal_kemang")),
       ajakanEvents = emptyList(),
     ),
+    UserProfileData(
+      id = "member_salsa",
+      name = "Salsa",
+      initial = "S",
+      avatarColor = memberGreen,
+      isCreator = false,
+      city = "Tangerang",
+      joinedSince = "Agustus 2026",
+      jejakEvents = listOf(eventCard("esport_sparring"), eventCard("yoga_sunrise")),
+      ajakanEvents = emptyList(),
+    ),
   )
 
   fun ownProfile(

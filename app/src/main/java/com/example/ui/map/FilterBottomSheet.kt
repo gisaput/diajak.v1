@@ -58,6 +58,7 @@ import com.example.ui.components.CategoryChip
 import com.example.ui.components.CategoryDumbbellIcon
 import com.example.ui.components.CategoryStopwatchIcon
 import com.example.ui.components.CircleIconButton
+import com.example.ui.components.softClickable
 import com.example.ui.theme.DiajakTheme
 import com.example.ui.theme.FigtreeFontFamily
 import java.text.NumberFormat
@@ -346,13 +347,11 @@ fun FilterBottomSheetContent(
         Box(
           modifier = Modifier
             .heightIn(min = 48.dp)
-            .clip(DiajakTheme.radius.badgeAndTileShape)
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClick = { draftFilter = MapFilterState() },
             )
+            .clip(DiajakTheme.radius.badgeAndTileShape)
             .padding(horizontal = 4.dp)
             .testTag("filter_clear_all"),
           contentAlignment = Alignment.CenterStart,
@@ -368,14 +367,12 @@ fun FilterBottomSheetContent(
         Box(
           modifier = Modifier
             .height(52.dp)
-            .clip(DiajakTheme.radius.buttonAndFieldShape)
-            .background(DiajakTheme.colors.accent)
-            .clickable(
-              interactionSource = remember { MutableInteractionSource() },
-              indication = null,
+            .softClickable(
               role = Role.Button,
               onClick = { onApply(draftFilter) },
             )
+            .clip(DiajakTheme.radius.buttonAndFieldShape)
+            .background(DiajakTheme.colors.accent)
             .padding(horizontal = DiajakTheme.spacing.xl)
             .testTag("filter_apply_button"),
           contentAlignment = Alignment.Center,
@@ -530,8 +527,8 @@ private fun DiajakDualRangeSlider(
         .shadow(
           elevation = 4.dp,
           shape = CircleShape,
-          ambientColor = Color(0x30000000),
-          spotColor = Color(0x30000000),
+          ambientColor = Color(0x18000000),
+          spotColor = Color(0x1F000000),
         )
         .clip(CircleShape)
         .background(Color.White)
@@ -546,8 +543,8 @@ private fun DiajakDualRangeSlider(
         .shadow(
           elevation = 4.dp,
           shape = CircleShape,
-          ambientColor = Color(0x30000000),
-          spotColor = Color(0x30000000),
+          ambientColor = Color(0x18000000),
+          spotColor = Color(0x1F000000),
         )
         .clip(CircleShape)
         .background(Color.White)
